@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: (Russell Jacob O. Labordo, Lexie Anika H. Husain)
+# Authors: (Lexie Anika H. Husain)
 # Section: (9 - Cesium)
 
 from abc import ABC, abstractmethod
