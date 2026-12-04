@@ -19,13 +19,13 @@ class Vehicle(ABC):
         self._plate_number = plate_number
 
     def get_capacity(self):
-    return self._capacity
+        return self._capacity
 
     def set_capacity(self, capacity):
-    if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
-        self._capacity = capacity
-    else:
-        print("Invalid capacity.")
+        if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
+            self._capacity = capacity
+        else:
+            print("Invalid capacity.")
 
     
     @abstractmethod
@@ -38,6 +38,25 @@ class Vehicle(ABC):
 
 
 # ===== Jeepney class (Developer A) =====
+
+class Jeepney(Vehicle):
+    def __init__(self, plate_number, capacity, route):
+        super().__init__(plate_number, capacity)
+        self._route = route
+
+    def get_route(self):
+        return self._route
+
+    def set_route(self, route):
+        self._route = route
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 4:
+            return round(13.00, 2)
+        return round(13.00 + (distance_km - 4) * 1.80, 2)
+
+    def describe(self):
+        return f"Jeepney {self._plate_number} | Route: {self._route}  Seats: {self._capacity}"
 
 # ===== Tricycle class (Developer B) =====
 
