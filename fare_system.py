@@ -19,13 +19,13 @@ class Vehicle(ABC):
         self._plate_number = plate_number
 
     def get_capacity(self):
-    return self._capacity
+        return self._capacity
 
     def set_capacity(self, capacity):
-    if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
-        self._capacity = capacity
-    else:
-        print("Invalid capacity.")
+       if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
+           self._capacity = capacity
+       else:
+           print("Invalid capacity.")
 
     
     @abstractmethod
@@ -51,10 +51,10 @@ class Tricycle(Vehicle):
         return self.__barangay
 
     def compute_fare(self, distance_km):
-    if distance_km <= 2:
-        return 20.00
-    else:
-        return 20.00 + (distance_km - 2) * 5.00
+        if distance_km <= 2:
+           return 20.00
+        else:
+           return 20.00 + (distance_km - 2) * 5.00
 
     def describe(self):
         print(f"Tricycle [self.__plate_number] | Barangay: [self.__barangay] | Seats: [self.__capacity]")
