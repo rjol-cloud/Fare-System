@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: (Russell Jacob O. Labordo, Lexie Anika H. Husain)
+# Authors: (Lexie Anika H. Husain)
 # Section: (9 - Cesium)
 
 from abc import ABC, abstractmethod
@@ -22,6 +22,10 @@ class Vehicle(ABC):
         return self._capacity
 
     def set_capacity(self, capacity):
+       if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
+           self._capacity = capacity
+       else:
+           print("Invalid capacity.")
         if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
             self._capacity = capacity
         else:
@@ -70,10 +74,10 @@ class Tricycle(Vehicle):
         return self.__barangay
 
     def compute_fare(self, distance_km):
-    if distance_km <= 2:
-        return 20.00
-    else:
-        return 20.00 + (distance_km - 2) * 5.00
+        if distance_km <= 2:
+           return 20.00
+        else:
+           return 20.00 + (distance_km - 2) * 5.00
 
     def describe(self):
         print(f"Tricycle [self.__plate_number] | Barangay: [self.__barangay] | Seats: [self.__capacity]")
